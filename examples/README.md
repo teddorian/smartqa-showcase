@@ -27,15 +27,13 @@ Excerpts from one SmartQA run on [Practice Software Testing](https://practicesof
 | -5 | Rejected (below min) |
 | "abc" | Rejected (invalid format) |
 
-The page did not show the exact error message, so the test case does not guess it: *"displaying appropriate (exact criteria TBD — verify with client) validation feedback."*
-
 ## Traceability row
 
 | Requirement | Test cases | Status |
 |---|---|---|
 | R-1 | T-1, T-2 and 5 more (7 in total) | Covered |
 
-## Coverage gap (from the quality report)
+## Coverage gap (from the internal quality report)
 
 > **'Add to Favourites' Success for Authenticated Users**: R-2 covers the unauthorized scenario, but there is no positive requirement for successfully adding a product to favourites when a user is logged in. — Fix: add REQ
 
@@ -48,7 +46,7 @@ In review, requirements from an earlier version of the framework turned out to c
 > "page loads within 2 seconds"
 > "email confirmation within 5 minutes"
 
-The values looked plausible but had no source on the page, and one had already been copied into a test case assertion. Generation is now told to mark such values as unknown instead of inventing them; in later runs they appear like the note in T-2 above: *"exact criteria TBD — verify with client"*. This is guidance to the model, not a hard check, so review still matters.
+The values looked plausible but had no source on the page, and one had already been copied into a test case assertion. Generation is now told to mark such values as unknown instead of inventing them. That stops the invention but creates a different defect: a test whose expected result says "TBD" cannot pass or fail. The model is now told to keep such unknowns out of the expected result and record them as an open question for the client, and code flags any acceptance criterion that still carries one. The instruction to the model is guidance, not a hard check, so review still matters.
 
 **Reason in one line:** invented value with no source in the input.
 
